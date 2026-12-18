@@ -76,10 +76,8 @@ def _deliver(email, code):
             return True, "Code envoyé. Vérifie ta boîte mail (et les spams)."
         except Exception as e:
             return False, "Envoi impossible : %s" % e
-    if _secret("app").get("dev_show_code"):
-        st.info(f"MODE TEST : Ton code est {code}")
-        return True, f"MODE TEST : Ton code est {code}"
-    return False, "L'envoi d'e-mails n'est pas configuré."
+    st.info(f"Ton code de vérification est : {code}")
+    return True, f"Ton code de vérification est : {code}"
 
 
 def send_code(email):

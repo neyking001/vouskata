@@ -52,6 +52,13 @@ CSS = Template("""
 .block-container { padding-bottom: 4rem; }
 .coupon-footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; text-align: center;
     padding: 10px 0; font-size: .85rem; color: $muted; background: $bg; border-top: 1px solid $border; }
+@media (max-width: 768px) {
+    .block-container { padding: 1rem 0.75rem 4.5rem 0.75rem !important; max-width: 100% !important; }
+    h1 { font-size: 1.65rem !important; }
+    h2, h3 { font-size: 1.25rem !important; }
+    div.stButton > button, div[data-testid="stLinkButton"] > a { width: 100% !important; min-height: 46px !important; font-size: 1rem !important; }
+    [data-testid="stMetricValue"] { font-size: 1.35rem !important; }
+}
 </style>
 """)
 
@@ -173,4 +180,5 @@ def setup(page_title):
     if not user:
         _login_screen()
         st.stop()
+    st.markdown(f"<div style='padding:8px 14px;border-radius:10px;background:rgba(0,150,255,0.12);border:1px solid rgba(0,150,255,0.3);margin-bottom:12px;font-weight:600;'>Salut {user['pseudo']} ! 👋</div>", unsafe_allow_html=True)
     return user
