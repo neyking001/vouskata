@@ -1,0 +1,7 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+cloudflared
+data/
+.streamlit/secrets.toml
