@@ -72,6 +72,7 @@ def _login(user):
     ss = st.session_state
     ss["user"] = user
     st.query_params["u"] = user["email"]
+    st.query_params["p"] = user["pseudo"]
     ss["_apply_theme"] = user["theme"]
     for k in ("login_step", "login_email", "login_msg"):
         ss.pop(k, None)
@@ -149,6 +150,8 @@ def setup(page_title):
     ss.setdefault("user", None)
     if not ss["user"] and "u" in st.query_params:
         saved_u = auth.get_user(st.query_params["u"])
+        if not saved_u and "p" in st.query_params:
+            saved_u = {"email": st.query_params["u"], "pseudo": st.query_params["p"], "theme": "dark"}
         if saved_u:
             ss["user"] = saved_u
             ss["entered_vouskata"] = True
